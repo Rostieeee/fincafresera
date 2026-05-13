@@ -1,0 +1,192 @@
+.nav-menu {
+    background-color: #671414; 
+    overflow: hidden;
+}
+
+.nav-menu a {
+    float: left;
+    display: block;
+    color: white;              
+    text-align: center;
+    padding: 14px 20px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-menu a:hover {
+    background-color: #e17979;
+    color: white;
+}
+
+/* CONTENEDOR DEL TÍTULO ARRIBA */
+.page-title-container {
+    text-align: center;
+    padding: 30px 20px 10px 20px;
+    background: #f0f2f5;
+}
+
+.page-title {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #671414;
+    margin: 0;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 3px solid #671414;
+    display: inline-block;
+    padding-bottom: 10px;
+}
+
+/* CONTENIDO PRINCIPAL */
+.main-content {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, bold;
+    background: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 160px);
+    margin: 0;
+    padding: 20px;
+}
+
+/* TARJETA */
+.card {
+    position: relative;
+    width: 100%;
+    max-width: 550px;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease;
+    background-color: #1a1a1a;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* CONTENEDOR DEL VIDEO */
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: #000;
+    overflow: hidden;
+}
+
+/* VIDEO */
+.card-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+/* OVERLAY SOBRE EL VIDEO */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* CONTENIDO DE TEXTO ABAJO DE LA TARJETA */
+.card-content {
+    position: relative;
+    padding: 1.8rem;
+    background: white;
+    z-index: 2;
+}
+
+.card-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 2rem;
+    color: #671414;
+    text-align: center;
+}
+
+.card-description {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #333;
+    margin: 0;
+    text-align: left;
+}
+
+/* Responsive para móviles */
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 1.8rem;
+    }
+    
+    .card {
+        max-width: 95%;
+    }
+    
+    .card-title {
+        font-size: 1.3rem;
+    }
+    
+    .card-description {
+        font-size: 0.9rem;
+    }
+}
+
+.nav-menu a {
+    float: left;
+}
+
+/* Limpiar el float del nav-menu */
+.nav-menu::after {
+    content: "";
+    clear: both;
+    display: table;
+}
+
+.top-bar {
+    background-color: #671414;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+}
+
+.logo-container {
+    margin-bottom: -180px;
+}
+
+   .logo:hover {
+            transform: scale(1.1);
+        }
+
+        /* Cambio permanente de tamaño sin afectar el layout */
+        .logo.large {
+            transform: scale(1.3);
+        }
+
+         .logo {
+            width: 225px;
+            height: 225px;
+            object-fit: contain;
+            border-radius: 50%;
+            background-color: rgb(255, 255, 255);
+            padding: 5px;
+            transition: transform 0.2s ease; /* Transición suave */
+        }
+        .footer {
+            background-color: #671414; 
+            color: white;              
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;          
+        }

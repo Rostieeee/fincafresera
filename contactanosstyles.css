@@ -1,0 +1,125 @@
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* Título */
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+
+        /* Grupo de formulario */
+        .grupo {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #671414;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #e17979;
+        }
+
+        /* Mensaje de éxito/error */
+        .mensaje {
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .exito {
+            background-color: #d4edda;
+            color: #155724;
+            display: block;
+        }
+
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+        
+        /* MENÚ DE NAVEGACIÓN */
+        .nav-menu {
+            background-color: #671414;  /* ← MODIFICAR COLOR DEL MENÚ */
+            overflow: hidden;
+        }
+
+        .nav-menu a {
+            float: left;
+            display: block;
+            color: white;               /* ← MODIFICAR COLOR DEL TEXTO DEL MENÚ */
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-menu a:hover {
+            background-color: #e17979;  /* ← MODIFICAR COLOR HOVER (al pasar el mouse) */
+            color: white;
+        }
+
+           a {
+
+             text-decoration: none;
+        }
+
+        .footer {
+            background-color: #671414; 
+            color: white;              
+            text-align: center;
+            padding: 20px;
+            font-size: 14px; 
+            margin-top: 40px;
+            overflow: hidden;         
+        }
+        

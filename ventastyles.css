@@ -1,0 +1,221 @@
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), url('tecpan.png');
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Estilos de la Tienda */
+        .tienda {
+            flex: 2;
+        }
+
+        h1 {
+            color: #d63031;
+            border-bottom: 2px solid #fab1a0;
+            padding-bottom: 10px;
+        }
+
+        .contenedor-productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .tarjeta {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(214, 48, 49, 0.1);
+            text-align: center;
+            border: 1px solid #ffeaea;
+        }
+
+            .tarjeta img {
+                width: 100%;
+                height: 250px;
+                object-fit: cover;
+                border-radius: 10px;
+                margin-bottom: 10px;
+            }
+
+            .tarjeta h3 {
+                color: #2d3436;
+                margin: 10px 0;
+            }
+
+        .precio-tag {
+            color: #d63031;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* Botones */
+        button {
+            background: #d63031;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+            button:hover {
+                background: #ff7675;
+                transform: translateY(-2px);
+            }
+
+        .btn-vaciar {
+            background: #636e72;
+            margin-top: 15px;
+            font-size: 0.8rem;
+        }
+
+            .btn-vaciar:hover {
+                background: #2d3436;
+            }
+
+        /* Carrito Lateral */
+        .carrito-container {
+            flex: 1;
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+            border-top: 5px solid #d63031;
+        }
+
+        .lista-carrito {
+            list-style: none;
+            padding: 0;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .item-carrito {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f1f1;
+            font-size: 0.95rem;
+        }
+
+        /* Botón pequeño para eliminar individualmente */
+        .btn-eliminar {
+            background: #ff7675;
+            color: white;
+            border: none;
+            padding: 2px 8px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 10px;
+            font-size: 0.7rem;
+            width: auto;
+        }
+
+            .btn-eliminar:hover {
+                background: #d63031;
+            }
+
+        .total-seccion {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #d63031;
+            margin-top: 20px;
+            text-align: right;
+            border-top: 2px solid #eee;
+            padding-top: 10px;
+        }
+
+        /* MENÚ DE NAVEGACIÓN */
+        .nav-menu {
+            background-color: #d63031;  
+            overflow: hidden;
+        }
+
+        .nav-menu a {
+            float: left;
+            display: block;
+            color: white;              
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-menu a:hover {
+            background-color: #ffc9c9;  /* ← MODIFICAR COLOR  (al pasar el mouse) */
+            color: white;
+        }
+
+           a {
+
+             text-decoration: none;
+        }
+        .footer {
+            background-color: #d63031; 
+            color: white;              
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;          
+        }
+
+        /* */
+
+                /* Estilos para el modal de facturación */
+        .modal-factura {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .contenido-factura {
+            background-color: white;
+            margin: 10% auto;
+            padding: 20px;
+            width: 90%;
+            max-width: 400px;
+            border-radius: 10px;
+            font-family: sans-serif;
+        }
+
+        .form-grupo {
+            margin-bottom: 15px;
+        }
+
+            .form-grupo label {
+                display: block;
+                margin-bottom: 5px;
+            }
+
+            .form-grupo input {
+                width: 100%;
+                padding: 8px;
+                box-sizing: border-box;
+            }
+
+        .btn-pagar {
+            width: 100%;
+            padding: 10px;
+            background: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }

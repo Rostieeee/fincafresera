@@ -1,0 +1,157 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La finca fresera 🍓</title>
+    <link rel="stylesheet" href="ventastyles.css">
+ 
+</head>
+<body>
+
+    <div class="tienda">
+        <div class="nav-menu">
+            <a href="index.html">INICIO</a>
+            <a href="#">NOSOTROS</a>
+            <a href="productos.html">SERVICIOS</a>
+            <a href="#">UBICACIONES</a>
+            <a href="contactanos.html">CONTACTO</a>
+        </div>
+        <h1>🍓 Finca Fresera</h1>
+        <div class="contenedor-productos">
+            <div class="tarjeta">
+                <img src="imagenes/clamshells.png" alt="clamshells">
+                <h3>Clamshells de fresa 1lbs</h3>
+                <span class="precio-tag">Q30.00</span>
+                <button onclick="agregarItem('Clamshells de fresa', 30.00)">Agregar al carrito</button>
+            </div>
+
+            <div class="tarjeta">
+                <img src="imagenes/huacal.png" alt="huacal estandar">
+                <h3>Huacal estandar 10lbs</h3>
+                <span class="precio-tag">Q250.00</span>
+                <button onclick="agregarItem('Huacal estandar', 250.00)">Agregar al carrito</button>
+            </div>
+
+            <div class="tarjeta">
+                <img src="imagenes/mermelada.jpeg" alt="Mermelada La Finca Fresera">
+                <h3>Mermelada artesanal 280g</h3>
+                <span class="precio-tag">Q30.00</span>
+                <button onclick="agregarItem('Mermelada artesanal 280g', 30.00)">Agregar al carrito</button>
+            </div>
+            
+        </div>
+         <div class="footer">
+           
+            © 2018 Terrafresa, Sociedad Anonima -  Derechos Reservados<br>
+           
+            Dirección: Calle Principal 5-45 aldea el Camán, Patzicia, Chimaltenango | Teléfono: (502) 4904-0972 | Email: lafincafresera@terrafresa.com
+        </div>
+    </div>
+
+    <div class="carrito-container">
+        <h2>🛒 Mi Pedido</h2>
+        <ul id="lista-carrito" class="lista-carrito"></ul>
+        <div class="total-seccion">Total: Q<span id="precio-total">0.00</span></div>
+        <button onclick="mostrarFormularioFactura()">✅ Confirmar Compra</button>
+        <button class="btn-vaciar" onclick="vaciarCarrito()">Limpiar Carrito</button>
+        
+    </div>
+
+
+
+    <!-- MODAL DE FACTURACIÓN -->
+    <div id="modalFactura" class="modal-factura">
+        <div class="contenido-factura">
+            <h3>Datos de Facturación</h3>
+            <p>Total a pagar: <strong>Q<span id="total-factura">0.00</span></strong></p>
+            <form id="form-datos-factura">
+                <div class="form-grupo">
+                    <label>NIT:</label>
+                    <input type="text" id="nit" placeholder="C/F o Número" required>
+                </div>
+                <div class="form-grupo">
+                    <label>Nombre / Razón Social:</label>
+                    <input type="text" id="nombre" required>
+                </div>
+                <div class="form-grupo">
+                    <label>Dirección:</label>
+                    <input type="text" id="direccion" required>
+                </div>
+                <button type="submit" class="btn-pagar">Finalizar y Facturar</button>
+                <button type="button" onclick="cerrarModal()" style="margin-top:10px; background: #7d7676;; border:none; color:red; cursor:pointer; width:100%;">Cancelar</button>
+                
+            </form>
+            
+        </div>
+          
+
+    </div>
+
+    <script>
+        let carrito = [];
+        let total = 0;
+
+        function agregarItem(nombre, precio) {
+            carrito.push({ nombre, precio });
+            actualizarInterfaz();
+        }
+
+        function eliminarItem(index) {
+            carrito.splice(index, 1);
+            actualizarInterfaz();
+        }
+
+        function actualizarInterfaz() {
+            const listaUI = document.getElementById('lista-carrito');
+            const totalUI = document.getElementById('precio-total');
+            listaUI.innerHTML = '';
+            total = 0;
+
+            carrito.forEach((prod, index) => {
+                total += prod.precio;
+                const li = document.createElement('li');
+                li.classList.add('item-carrito');
+                li.innerHTML = `
+                            <span>${prod.nombre}</span>
+                            <span>
+                                Q${prod.precio.toFixed(2)}
+                                <button class="btn-eliminar" onclick="eliminarItem(${index})">X</button>
+                            </span>`;
+                listaUI.appendChild(li);
+            });
+            totalUI.innerText = total.toFixed(2);
+        }
+
+        function vaciarCarrito() {
+            carrito = [];
+            actualizarInterfaz();
+        }
+
+        // FUNCIONES DE FACTURACIÓN
+        function mostrarFormularioFactura() {
+            if (carrito.length === 0) {
+                alert("Tu carrito está vacío 🍓");
+                return;
+            }
+            document.getElementById('total-factura').innerText = total.toFixed(2);
+            document.getElementById('modalFactura').style.display = 'block';
+        }
+
+        function cerrarModal() {
+            document.getElementById('modalFactura').style.display = 'none';
+        }
+
+        document.getElementById('form-datos-factura').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const nit = document.getElementById('nit').value;
+            const nombre = document.getElementById('nombre').value;
+
+            alert(`¡Factura Generada!\nCliente: ${nombre}\nNIT: ${nit}\nTotal: Q${total.toFixed(2)}\n\nGracias por su compra en La Finca Fresera.`);
+
+            cerrarModal();
+            vaciarCarrito();
+        });
+    </script>
+</body>
+</html>

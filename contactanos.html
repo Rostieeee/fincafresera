@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto</title>
+    <link rel="stylesheet" href="contactanosstyles.css">
+</head>
+<body>
+
+     <div class="nav-menu">
+           
+            <a href="index.html">INICIO</a>
+            <a href="#">NOSOTROS</a>
+            <a href="productos.html">PRODUCTOS</a>
+            <a href="ubicacion.html">UBICACION</a>
+            <a href="contactanos.html">CONTACTO</a>
+        </div>
+        
+    <div class="container">
+        <h2>Contáctanos</h2>
+        
+        <div id="mensajeForm" class="mensaje"></div>
+        
+        <form id="formContacto">
+            <div class="grupo">
+                <label>Nombre *</label>
+                <input type="text" id="nombre" required>
+            </div>
+            
+            <div class="grupo">
+                <label>Email *</label>
+                <input type="email" id="email" required>
+            </div>
+            
+            <div class="grupo">
+                <label>Teléfono</label>
+                <input type="tel" id="telefono">
+            </div>
+            
+            <div class="grupo">
+                <label>Asunto *</label>
+                <select id="asunto" required>
+                    <option value="">Seleccione...</option>
+                    <option>Consulta</option>
+                    <option>Pedido</option>
+                    <option>Cotización</option>
+                    <option>Otros</option>
+                </select>
+            </div>
+            
+            <div class="grupo">
+                <label>Mensaje *</label>
+                <textarea id="mensaje" required></textarea>
+            </div>
+            
+            <button type="submit">Enviar</button>
+        </form>
+        
+    </div>
+      <div class="footer">
+           
+            © 2026 Terrafresa, Sociedad Anonima -  Derechos Reservados<br>
+           
+            Dirección: Calle Principal 5-45 aldea el Camán, Patzicia, Chimaltenango | Teléfono: (502) 4904-0972 | Email: lafincafresera@terrafresa.com
+        </div>
+</body>
+</html>
